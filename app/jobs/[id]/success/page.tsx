@@ -11,7 +11,7 @@ export default async function SuccessPage() {
       
       {/* Decorative Background Aura */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center">
-         <div className="w-125 h-125 bg-primary/5 blur-[120px] rounded-full mix-blend-screen dark:mix-blend-lighten opacity-50"></div>
+         <div className="w-125 h-125 bg-primary/5 blur-[120px] rounded-full mix-blend-screen dark:mix-blend-lighten opacity-20"></div>
       </div>
 
       {/* Dashboard Body / Main Content */}
@@ -20,8 +20,8 @@ export default async function SuccessPage() {
         {/* Success Content Section */}
         <section className="flex flex-col items-center gap-8">
           {/* Success Icon */}
-          <div className="w-24 h-24 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/10 shadow-2xl relative">
-            <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full animate-pulse"></div>
+          <div className="w-24 h-24 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/10 shadow-lg relative">
+            <div className="absolute inset-0 bg-primary/5 blur-lg rounded-full animate-pulse transition-opacity"></div>
             <CheckCircleIcon size={48} weight="fill" className="text-secondary-fixed relative z-10 drop-shadow-md" />
           </div>
 
