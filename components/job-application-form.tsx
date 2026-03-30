@@ -1,6 +1,7 @@
 import { BrainIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 
-export function JobApplicationForm() {
+export function JobApplicationForm({ jobId }: { jobId: string }) {
   return (
     <aside className="w-full lg:w-[400px] shrink-0">
       <div className="bg-surface/40 backdrop-blur-2xl p-8 md:p-10 rounded-[2rem] border border-outline-variant/20 shadow-2xl sticky top-32">
@@ -43,13 +44,13 @@ export function JobApplicationForm() {
             />
           </div>
           <div className="pt-6 space-y-4">
-            <button 
+            <Link 
+              href={`/jobs/${jobId}/interview`}
               className="w-full bg-primary hover:bg-primary/90 text-on-primary font-bold py-5 rounded-xl flex items-center justify-center gap-3 transition-all active:scale-[0.98]" 
-              type="button"
             >
               <BrainIcon size={24} weight="fill" />
               Start AI Interview
-            </button>
+            </Link>
             <p className="text-[10px] text-center text-on-surface-variant/80 leading-tight font-sans">
               By continuing, you consent to the processing of your dossier by our editorial-grade neural evaluation system.
             </p>

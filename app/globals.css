@@ -31,6 +31,31 @@
 
   /* Elevation / Shadows (from DESIGN.md) */
   --shadow-ambient: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+  /* Custom Animations */
+  --animate-wave-10: waveform-10 1.5s ease-in-out infinite;
+  @keyframes waveform-10 { 0%, 100% { height: 1.5rem; } 50% { height: 2.5rem; } }
+  
+  --animate-wave-16: waveform-16 1.4s ease-in-out infinite;
+  @keyframes waveform-16 { 0%, 100% { height: 2rem; } 50% { height: 4rem; } }
+  
+  --animate-wave-24: waveform-24 1.6s ease-in-out infinite;
+  @keyframes waveform-24 { 0%, 100% { height: 2.5rem; } 50% { height: 5.5rem; } }
+  
+  --animate-wave-14: waveform-14 1.3s ease-in-out infinite;
+  @keyframes waveform-14 { 0%, 100% { height: 1.5rem; } 50% { height: 3rem; } }
+  
+  --animate-wave-32: waveform-32 1.7s ease-in-out infinite;
+  @keyframes waveform-32 { 0%, 100% { height: 3rem; } 50% { height: 7rem; } }
+  
+  --animate-wave-20: waveform-20 1.5s ease-in-out infinite;
+  @keyframes waveform-20 { 0%, 100% { height: 2rem; } 50% { height: 4.5rem; } }
+  
+  --animate-wave-12: waveform-12 1.4s ease-in-out infinite;
+  @keyframes waveform-12 { 0%, 100% { height: 1.5rem; } 50% { height: 2.5rem; } }
+  
+  --animate-wave-8: waveform-8 1.5s ease-in-out infinite;
+  @keyframes waveform-8 { 0%, 100% { height: 1rem; } 50% { height: 2rem; } }
 }
 
 @layer base {
@@ -64,6 +89,16 @@
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* WebKit */
   }
 }
 

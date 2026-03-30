@@ -134,7 +134,7 @@ export default async function JobDetailsPage({ params }: PageProps) {
 
           {/* Right Column: Quick Application Panel */}
           <div className="lg:w-[400px] shrink-0">
-            <JobApplicationForm />
+            <JobApplicationForm jobId={resolvedParams.id} />
           </div>
         </div>
       </main>
