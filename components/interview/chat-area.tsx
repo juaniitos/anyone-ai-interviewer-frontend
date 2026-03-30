@@ -1,4 +1,5 @@
 import { SparkleIcon, UserIcon } from "@phosphor-icons/react/dist/ssr";
+import { AiVisualizer } from "@/components/interview/ai-visualizer";
 
 export function ChatArea() {
   return (
@@ -100,6 +101,11 @@ export function ChatArea() {
               <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse duration-700" style={{ animationDelay: "300ms" }}></span>
             </div>
           </div>
+        </div>
+
+        {/* AI Speaking Indicator (Placed right at the end of chat as a continuous active message) */}
+        <div className="w-full flex justify-center pb-8 pt-4">
+          <AiVisualizer />
         </div>
 
         </div>
