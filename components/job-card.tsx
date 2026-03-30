@@ -1,6 +1,8 @@
 import { MapPinIcon, ClockIcon, CurrencyDollarIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 
 export interface JobCardProps {
+  id: string;
   title: string;
   description: string;
   location: string;
@@ -12,6 +14,7 @@ export interface JobCardProps {
 }
 
 export function JobCard({
+  id,
   title,
   description,
   location,
@@ -62,13 +65,13 @@ export function JobCard({
       </div>
       <div className="flex flex-row lg:flex-col justify-end gap-3 shrink-0">
         {btnVariant === "tertiary" ? (
-          <button className="bg-tertiary-fixed text-surface px-6 py-3 rounded-md font-semibold text-sm hover:bg-tertiary-fixed/90 transition-all active:scale-95">
+          <Link href={`/jobs/${id}`} prefetch={true} className="inline-flex justify-center items-center bg-tertiary-fixed text-surface px-6 py-3 rounded-md font-semibold text-sm hover:bg-tertiary-fixed/90 transition-all active:scale-95">
             Apply Now
-          </button>
+          </Link>
         ) : (
-          <button className="bg-primary text-on-primary px-6 py-3 rounded-md font-semibold text-sm hover:bg-primary/90 transition-all active:scale-95">
+          <Link href={`/jobs/${id}`} prefetch={true} className="inline-flex justify-center items-center bg-primary text-on-primary px-6 py-3 rounded-md font-semibold text-sm hover:bg-primary/90 transition-all active:scale-95">
             Apply Now
-          </button>
+          </Link>
         )}
       </div>
     </div>

@@ -1,40 +1,6 @@
 import { FadersIcon, CaretDownIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
 import { JobCard } from "./job-card";
-
-const JOBS = [
-  {
-    id: 1,
-    title: "Senior Neural Architect",
-    description: "Leading the development of large-scale generative models for architectural visualization. Requires 7+ years of deep learning experience.",
-    location: "Berlin / Remote",
-    type: "Full-time",
-    salary: "$160k - $210k",
-    postedTime: "2h ago",
-    aiInsight: "High Match",
-    btnVariant: "tertiary" as const,
-  },
-  {
-    id: 2,
-    title: "Lead Product Strategist",
-    description: "Shape the future of intelligent workspace tools. You will bridge the gap between human intuition and machine capability.",
-    location: "New York, NY",
-    type: "Full-time",
-    salary: "$140k - $190k",
-    postedTime: "1d ago",
-    btnVariant: "primary" as const,
-  },
-  {
-    id: 3,
-    title: "Principal Data Curator",
-    description: "Define the data ethics and sourcing strategy for our core intelligence platform. High emphasis on privacy-first architecture.",
-    location: "Remote",
-    type: "Contract",
-    salary: "$220k+",
-    postedTime: "3d ago",
-    aiInsight: "Top 1% Match",
-    btnVariant: "tertiary" as const,
-  },
-];
+import { JOBS } from "@/lib/data/jobs";
 
 export function JobListings() {
   return (
