@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* LIGHT THEME (Derived Warm/Editorial default) */
+  --color-surface: #fcf9f4;
+  --color-surface-container: #f6f3ee;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container-high: #e8e5e0;
+  --color-surface-container-lowest: #e2ded8;
+  --color-surface-bright: #fdfafa;
+  
+  --color-primary: #1a1a1b;
+  --color-primary-dim: #333335;
+  --color-secondary: #5a606b;
+  --color-secondary-container: #dbe0e7;
+  --color-tertiary: #0e0e0e;
+  --color-tertiary-fixed: #191a1a;
+  
+  --color-on-primary: #fcf9f4;
+  --color-on-surface: #0e0e0e;
+  --color-on-surface-variant: #474848;
+  
+  --color-outline: #979eaa;
+  --color-outline-variant: #c4c7ca;
+
+  /* Elevation / Shadows (from DESIGN.md) */
+  --shadow-ambient: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  :root.dark, .dark {
+    /* DARK THEME (From DESIGN.md) */
+    --color-surface: #0e0e0e;
+    --color-surface-container: #191a1a;
+    --color-surface-container-low: #131313;
+    --color-surface-container-high: #1f2020;
+    --color-surface-container-lowest: #000000;
+    --color-surface-bright: #2b2c2c;
+    --color-primary: #c4c7ca;
+    --color-primary-dim: #b6b9bd;
+    --color-secondary: #979eaa;
+    --color-secondary-container: #353c46;
+    --color-tertiary: #fcf9f4;
+    --color-tertiary-fixed: #f6f3ee;
+    --color-on-primary: #3d4044;
+    --color-on-surface: #e7e5e5;
+    --color-on-surface-variant: #acabab;
+    --color-outline: #757575;
+    --color-outline-variant: #474848;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Base styles enforcing the design system rules */
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
 }
+
