@@ -1,5 +1,4 @@
-"use client";
-
+import Link from "next/link";
 import { 
   Plus, 
   PencilSimple, 
@@ -24,10 +23,10 @@ export default function AdminJobsDashboard() {
             Curate and manage active vacancies. Use the Stratum AI engine to optimize candidate filtering.
           </p>
         </div>
-        <button className="flex items-center gap-3 px-8 py-4 bg-primary text-surface font-extrabold rounded shadow-md shadow-black/5 dark:shadow-black/20 hover:opacity-90 transition-all active:scale-[0.98]">
+        <Link href="/admin/jobs/new" className="flex items-center gap-3 px-8 py-4 bg-primary text-surface font-extrabold rounded shadow-md shadow-black/5 dark:shadow-black/20 hover:opacity-90 transition-all active:scale-[0.98]">
           <Plus size={20} weight="bold" />
           <span>New Job</span>
-        </button>
+        </Link>
       </div>
 
       {/* Dashboard Intelligence Widgets (Asymmetric Bento) */}
