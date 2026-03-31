@@ -26,9 +26,8 @@ export default function AdminSurveysDashboard() {
             Manage your screening questionnaires and behavioral assessments.
           </p>
         </div>
-        {/* Placeholder link for New Survey (no route yet) */}
         <Link
-          href="#"
+          href="/admin/surveys/new"
           className="flex items-center gap-3 px-8 py-4 bg-primary text-surface font-extrabold rounded shadow-md shadow-black/5 dark:shadow-black/20 hover:opacity-90 transition-all active:scale-[0.98]"
         >
           <PlusIcon size={20} weight="bold" />
