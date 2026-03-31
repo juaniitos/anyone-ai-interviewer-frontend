@@ -30,7 +30,7 @@
   --color-outline-variant: #c4c7ca;
 
   /* Elevation / Shadows (from DESIGN.md) */
-  --shadow-ambient: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --shadow-ambient: var(--custom-shadow-ambient);
 
   /* Custom Animations */
   --animate-wave-10: waveform-10 1.5s ease-in-out infinite;
@@ -59,6 +59,10 @@
 }
 
 @layer base {
+  :root {
+    --custom-shadow-ambient: 0 20px 40px rgba(0, 0, 0, 0.06);
+  }
+  
   :root.dark, .dark {
     /* DARK THEME (From DESIGN.md) */
     --color-surface: #0e0e0e;
@@ -78,6 +82,8 @@
     --color-on-surface-variant: #acabab;
     --color-outline: #757575;
     --color-outline-variant: #474848;
+
+    --custom-shadow-ambient: 0 20px 40px rgba(0, 0, 0, 0.5);
   }
 }
 

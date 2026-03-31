@@ -56,14 +56,14 @@ export default function AdminLogin() {
                 
                 {/* Email Input */}
                 <div className="space-y-2">
-                  <label className="font-sans text-[10px] tracking-widest text-on-surface-variant uppercase ml-1">Email Address</label>
+                  <label className="font-sans text-[10px] tracking-widest text-on-surface-variant uppercase ml-2">Email Address</label>
                   <div className="relative group">
                     <input 
                       type="email" 
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:border-outline focus:ring-0 text-on-surface font-display py-3 transition-colors duration-300 placeholder:text-outline/30" 
+                      className="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:border-outline focus:ring-0 text-on-surface font-display px-2 py-3 transition-colors duration-300 placeholder:text-outline/30" 
                       placeholder="admin@intelligent-atelier.com" 
                     />
                   </div>
@@ -71,14 +71,14 @@ export default function AdminLogin() {
 
                 {/* Password Input */}
                 <div className="space-y-2">
-                  <label className="font-sans text-[10px] tracking-widest text-on-surface-variant uppercase ml-1">Password</label>
+                  <label className="font-sans text-[10px] tracking-widest text-on-surface-variant uppercase ml-2">Password</label>
                   <div className="relative group">
                     <input 
                       type="password" 
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:border-outline focus:ring-0 text-on-surface font-display py-3 transition-colors duration-300 placeholder:text-outline/30" 
+                      className="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:border-outline focus:ring-0 text-on-surface font-display px-2 py-3 transition-colors duration-300 placeholder:text-outline/30" 
                       placeholder="••••••••" 
                     />
                   </div>
