@@ -59,7 +59,7 @@ export default function NewJobConfigurator() {
           </p>
         </div>
         <div className="hidden lg:block">
-          <div className="bg-surface-bright/20 backdrop-blur-md p-6 rounded border border-outline-variant/15 flex items-center gap-4 shadow-ambient">
+          <div className="bg-surface-bright/20 backdrop-blur-md p-6 rounded border border-outline-variant/15 flex items-center gap-4 shadow-lg shadow-black/5 dark:shadow-black/40">
             <div className="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center">
               <Sparkle weight="fill" className="text-primary text-xl" />
             </div>
@@ -75,7 +75,7 @@ export default function NewJobConfigurator() {
         
         {/* Main Form Section */}
         <div className="col-span-12 lg:col-span-8 space-y-8">
-          <div className="bg-surface-container-low p-10 rounded border border-outline-variant/15 relative overflow-hidden shadow-ambient">
+          <div className="bg-surface-container-low p-10 rounded border border-outline-variant/15 relative overflow-hidden shadow-lg shadow-black/5 dark:shadow-black/40">
             <form className="space-y-10" onSubmit={handleSubmit}>
               
               {/* Basic Information Section */}
@@ -206,7 +206,7 @@ export default function NewJobConfigurator() {
         <div className="col-span-12 lg:col-span-4 space-y-6">
           
           {/* Insight Card 1: Salary */}
-          <div className="bg-surface-container p-8 rounded border border-outline-variant/15 shadow-ambient">
+          <div className="bg-surface-container p-8 rounded border border-outline-variant/15 shadow-lg shadow-black/5 dark:shadow-black/40">
             <div className="flex items-center gap-3 mb-6">
               <ChartBar weight="fill" className="text-on-surface-variant text-lg" />
               <h4 className="text-xs font-bold uppercase tracking-widest text-on-surface">Salary Estimate</h4>
@@ -238,7 +238,7 @@ export default function NewJobConfigurator() {
           </div>
 
           {/* Insight Card 3: Preview */}
-          <div className="bg-surface-container-low p-8 rounded border border-outline-variant/10 shadow-ambient">
+          <div className="bg-surface-container-low p-8 rounded border border-outline-variant/10 shadow-lg shadow-black/5 dark:shadow-black/40">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-6">Preview State</h4>
             <div className="space-y-5">
               <div className="aspect-video w-full rounded overflow-hidden grayscale contrast-[1.1] brightness-75 border border-outline-variant/15">
