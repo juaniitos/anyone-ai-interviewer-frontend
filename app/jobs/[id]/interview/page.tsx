@@ -1,4 +1,4 @@
-import { ChatArea } from "@/components/interview/chat-area";
+import { AiVisualizer } from "@/components/interview/ai-visualizer";
 import { VoiceVisualizer } from "@/components/interview/voice-visualizer";
 import { ArrowLeftIcon, MicrophoneStageIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
@@ -45,11 +45,27 @@ export default async function InterviewPage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* Chat / Interaction Area */}
-        <ChatArea />
+        {/* Interaction Area */}
+        <div className="flex-1 flex flex-col md:flex-row w-full max-w-7xl mx-auto h-full relative z-20 items-center justify-center gap-12 md:gap-24 lg:gap-32 px-8">
+          {/* Left: AI Speaker Visualizer */}
+          <div className="flex items-center justify-center w-full md:w-auto md:flex-1 md:pb-24">
+            <div className="scale-125 md:scale-150">
+              <AiVisualizer />
+            </div>
+          </div>
 
-        {/* Bottom Interaction Overlay */}
-        <VoiceVisualizer />
+          {/* Right: AI Transcription & Controls */}
+          <div className="flex flex-col items-center justify-center w-full md:w-auto md:flex-1 md:pb-24">
+            <div className="text-on-surface font-sans leading-relaxed text-xl lg:text-2xl font-light text-center max-w-2xl animate-fade-in-up md:mb-4">
+              Fascinating. Before we dive into the specific algorithms you implemented, how did you handle state synchronization across distributed worker nodes?
+            </div>
+            
+            {/* User Interaction Controls */}
+            <div className="w-full flex justify-center">
+              <VoiceVisualizer />
+            </div>
+          </div>
+        </div>
 
         {/* Mobile Nav (Bottom Bar Alternative for Mobile) */}
         <nav className="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-highest/90 backdrop-blur-2xl z-50 border-t border-outline-variant/10">
