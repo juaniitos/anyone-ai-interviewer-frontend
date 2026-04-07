@@ -1,9 +1,6 @@
 import { CheckCircleIcon, ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
-type PageProps = {
-  params: Promise<{ id: string }>;
-};
 
 export default async function SuccessPage() {
   return (

@@ -1,242 +1,182 @@
+import Link from "next/link";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import {
-  RobotIcon,
   BrainIcon,
-  ClockIcon,
-  EyeIcon,
-  TrashIcon,
-  CaretLeftIcon,
-  CaretRightIcon,
+  DownloadSimpleIcon,
   FileTextIcon,
+  FunnelIcon,
+  RobotIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
-export default function AdminInterviewsDashboard() {
+import { fetchAdminInterviews, type AdminInterviewSummary } from "@/lib/api";
+
+function statusLabel(status: string) {
+  if (status === "completed") return "Completed";
+  if (status === "in_progress") return "In Progress";
+  return "Pending";
+}
+
+function recommendationLabel(recommendation?: string | null) {
+  if (!recommendation) return "Not available yet";
+  if (recommendation === "strong_yes") return "Strong yes";
+  if (recommendation === "consider") return "Consider";
+  return "Needs review";
+}
+
+type PageProps = {
+  searchParams?: Promise<{
+    status?: string;
+    role?: string;
+    search?: string;
+    scoreMin?: string;
+    scoreMax?: string;
+  }>;
+};
+
+export default async function AdminInterviewsDashboard({ searchParams }: PageProps) {
+  const filters = (await searchParams) ?? {};
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get("admin_access_token")?.value;
+
+  if (!accessToken) {
+    redirect("/admin/login");
+  }
+
+  let interviews: AdminInterviewSummary[] = [];
+  let error: string | null = null;
+
+  try {
+    interviews = await fetchAdminInterviews(accessToken, {
+      status: filters.status || undefined,
+      role: filters.role || undefined,
+      search: filters.search || undefined,
+      scoreMin: filters.scoreMin ? Number(filters.scoreMin) : undefined,
+      scoreMax: filters.scoreMax ? Number(filters.scoreMax) : undefined,
+    });
+  } catch (fetchError) {
+    const message =
+      fetchError instanceof Error
+        ? fetchError.message
+        : "Could not fetch interview data.";
+
+    if (message.includes("401") || message.includes("403") || message.toLowerCase().includes("invalid token")) {
+      redirect("/admin/login");
+    }
+
+    error = message;
+  }
+
+  const completed = interviews.filter((item) => item.status === "completed");
+  const averageScore =
+    completed.length > 0
+      ? (
+          completed.reduce((sum, item) => sum + (item.score || 0), 0) /
+          completed.length
+        ).toFixed(1)
+      : "0.0";
+
+  const exportParams = new URLSearchParams();
+  if (filters.status) exportParams.set("status", filters.status);
+  if (filters.role) exportParams.set("role", filters.role);
+  if (filters.search) exportParams.set("search", filters.search);
+  if (filters.scoreMin) exportParams.set("scoreMin", filters.scoreMin);
+  if (filters.scoreMax) exportParams.set("scoreMax", filters.scoreMax);
+
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-      
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 space-y-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 className="font-display text-4xl font-extrabold text-on-surface tracking-tight mb-2">
             AI Interviews
           </h2>
-          <p className="text-on-surface-variant max-w-xl text-lg font-light">
-            Review completed automated interviews, analyze candidate responses, and evaluate AI-driven scoring metrics.
+          <p className="text-on-surface-variant max-w-2xl text-lg font-light">
+            Review sessions, filter by hiring signals, open full transcripts, and export data for async review.
           </p>
         </div>
-      </div>
-
-      {/* Interviews Data Table Section */}
-      <div className="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/15 shadow-xl shadow-black/5 dark:shadow-black/40 mb-10">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-surface-container-high/50">
-                <th className="px-8 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                  Candidate
-                </th>
-                <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                  Target Role
-                </th>
-                <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                  Date & Length
-                </th>
-                <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant text-center">
-                  Lumina Score
-                </th>
-                <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
-                  Status
-                </th>
-                <th className="px-8 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant text-right">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-outline-variant/10">
-              
-              {/* Row 1: High Score Candidate */}
-              <tr className="hover:bg-white/3 transition-colors group">
-                <td className="px-8 py-6">
-                  <div className="flex flex-col">
-                    <span className="font-bold text-on-surface text-base group-hover:text-primary transition-colors">
-                      Sarah Jenkins
-                    </span>
-                    <span className="text-[10px] text-on-surface-variant mt-0.5 font-medium tracking-wide">
-                      s.jenkins@example.com
-                    </span>
-                  </div>
-                </td>
-                <td className="px-6 py-6">
-                  <span className="text-sm font-medium text-on-surface">
-                    Senior Full Stack
-                  </span>
-                </td>
-                <td className="px-6 py-6 flex flex-col justify-center">
-                  <span className="text-sm font-bold text-on-surface">2 hours ago</span>
-                  <span className="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mt-0.5">32 MINS</span>
-                </td>
-                <td className="px-6 py-6">
-                  <div className="flex items-center justify-center gap-2">
-                    <span className="text-lg font-display font-extrabold text-primary">94</span>
-                    <span className="text-[10px] text-on-surface-variant font-bold">/100</span>
-                  </div>
-                </td>
-                <td className="px-6 py-6">
-                  <span className="inline-flex items-center px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
-                    APPROVED
-                  </span>
-                </td>
-                <td className="px-8 py-6 text-right">
-                  <div className="flex items-center justify-end gap-3">
-                    <button
-                      className="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded transition-all tooltip-trigger"
-                      aria-label="View Transcript"
-                    >
-                      <FileTextIcon size={20} weight="regular" />
-                    </button>
-                    <button
-                      className="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded transition-all"
-                      aria-label="View Video"
-                    >
-                      <EyeIcon size={20} weight="regular" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              {/* Row 2: Pending/Average Score */}
-              <tr className="hover:bg-white/3 transition-colors group">
-                <td className="px-8 py-6">
-                  <div className="flex flex-col">
-                    <span className="font-bold text-on-surface text-base group-hover:text-primary transition-colors">
-                      Michael Chang
-                    </span>
-                    <span className="text-[10px] text-on-surface-variant mt-0.5 font-medium tracking-wide">
-                      m.chang@example.com
-                    </span>
-                  </div>
-                </td>
-                <td className="px-6 py-6">
-                  <span className="text-sm font-medium text-on-surface">
-                    UX/UI Designer
-                  </span>
-                </td>
-                <td className="px-6 py-6 flex flex-col justify-center">
-                  <span className="text-sm font-bold text-on-surface">Yesterday</span>
-                  <span className="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mt-0.5">28 MINS</span>
-                </td>
-                <td className="px-6 py-6">
-                  <div className="flex items-center justify-center gap-2">
-                    <span className="text-lg font-display font-extrabold text-on-surface">76</span>
-                    <span className="text-[10px] text-on-surface-variant font-bold">/100</span>
-                  </div>
-                </td>
-                <td className="px-6 py-6">
-                  <span className="inline-flex items-center px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant border border-outline-variant/10">
-                    PENDING REVIEW
-                  </span>
-                </td>
-                <td className="px-8 py-6 text-right">
-                  <div className="flex items-center justify-end gap-3">
-                    <button
-                      className="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded transition-all"
-                      aria-label="View Transcript"
-                    >
-                      <FileTextIcon size={20} weight="regular" />
-                    </button>
-                    <button
-                      className="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded transition-all"
-                      aria-label="View Video"
-                    >
-                      <EyeIcon size={20} weight="regular" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              {/* Row 3: Flagged */}
-              <tr className="hover:bg-error/5 transition-colors group">
-                <td className="px-8 py-6">
-                  <div className="flex flex-col">
-                    <span className="font-bold text-on-surface text-base group-hover:text-error transition-colors">
-                      John Doe
-                    </span>
-                    <span className="text-[10px] text-on-surface-variant mt-0.5 font-medium tracking-wide">
-                      unknown@example.com
-                    </span>
-                  </div>
-                </td>
-                <td className="px-6 py-6">
-                  <span className="text-sm font-medium text-on-surface">
-                    Data Scientist
-                  </span>
-                </td>
-                <td className="px-6 py-6 flex flex-col justify-center">
-                  <span className="text-sm font-bold text-on-surface">2d ago</span>
-                  <span className="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mt-0.5">14 MINS</span>
-                </td>
-                <td className="px-6 py-6">
-                  <div className="flex items-center justify-center gap-2">
-                    <span className="text-lg font-display font-extrabold text-error">42</span>
-                    <span className="text-[10px] text-on-surface-variant font-bold">/100</span>
-                  </div>
-                </td>
-                <td className="px-6 py-6">
-                  <span className="inline-flex items-center px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-error/10 text-error border border-error/20">
-                    FLAGGED
-                  </span>
-                </td>
-                <td className="px-8 py-6 text-right">
-                  <div className="flex items-center justify-end gap-3">
-                    <button
-                      className="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded transition-all"
-                      aria-label="View Transcript"
-                    >
-                      <FileTextIcon size={20} weight="regular" />
-                    </button>
-                    <button
-                      className="p-2 text-on-surface-variant hover:text-error hover:bg-error/10 rounded transition-all"
-                      aria-label="Delete"
-                    >
-                      <TrashIcon size={20} weight="regular" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-            </tbody>
-          </table>
-        </div>
-
-        {/* Table Footer / Pagination */}
-        <div className="px-8 py-5 bg-surface-container-high/30 border-t border-outline-variant/10 flex items-center justify-between">
-          <span className="text-xs text-on-surface-variant font-medium">
-            Showing 3 of 512 completed interviews
-          </span>
-          <div className="flex gap-2">
-            <button
-              className="p-2 rounded border border-outline-variant/30 text-on-surface-variant hover:bg-white/5 transition-all disabled:opacity-20"
-              disabled
-            >
-              <CaretLeftIcon size={16} weight="bold" />
-            </button>
-            <button className="w-8 h-8 rounded bg-primary text-surface text-xs font-bold flex items-center justify-center shadow-md">
-              1
-            </button>
-            <button className="w-8 h-8 rounded border border-outline-variant/30 text-on-surface-variant text-xs font-bold flex items-center justify-center hover:bg-white/5 transition-all">
-              2
-            </button>
-            <button className="w-8 h-8 rounded border border-outline-variant/30 text-on-surface-variant text-xs font-bold flex items-center justify-center hover:bg-white/5 transition-all">
-              3
-            </button>
-            <button className="p-2 rounded border border-outline-variant/30 text-on-surface-variant hover:bg-white/5 transition-all">
-              <CaretRightIcon size={16} weight="bold" />
-            </button>
-          </div>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href={`/api/admin/interviews/export${exportParams.size ? `?${exportParams.toString()}` : ""}`}
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-on-primary"
+          >
+            <DownloadSimpleIcon size={18} /> Export CSV
+          </Link>
+          <Link
+            href={`/api/admin/interviews/export-pdf${exportParams.size ? `?${exportParams.toString()}` : ""}`}
+            className="inline-flex items-center gap-2 rounded-xl border border-outline-variant/15 px-5 py-3 text-sm font-semibold text-on-surface"
+          >
+            <DownloadSimpleIcon size={18} /> Export PDF
+          </Link>
         </div>
       </div>
 
-      {/* Analytics Footer Section */}
-      <div className="flex justify-start mb-14">
+      <form className="rounded-2xl border border-outline-variant/15 bg-surface/70 p-5 md:p-6 shadow-lg shadow-black/5 dark:shadow-black/40">
+        <div className="flex items-center gap-2 text-xs uppercase tracking-[0.28em] text-on-surface-variant mb-4">
+          <FunnelIcon size={14} /> Filters
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+          <input
+            type="search"
+            name="search"
+            defaultValue={filters.search ?? ""}
+            placeholder="Candidate name or email"
+            className="rounded-xl border border-outline-variant/15 bg-surface-container-lowest px-4 py-3 text-sm outline-none"
+          />
+          <input
+            type="text"
+            name="role"
+            defaultValue={filters.role ?? ""}
+            placeholder="Role"
+            className="rounded-xl border border-outline-variant/15 bg-surface-container-lowest px-4 py-3 text-sm outline-none"
+          />
+          <select
+            name="status"
+            defaultValue={filters.status ?? ""}
+            className="rounded-xl border border-outline-variant/15 bg-surface-container-lowest px-4 py-3 text-sm outline-none"
+          >
+            <option value="">Any status</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In progress</option>
+            <option value="completed">Completed</option>
+          </select>
+          <input
+            type="number"
+            step="0.1"
+            min="0"
+            max="10"
+            name="scoreMin"
+            defaultValue={filters.scoreMin ?? ""}
+            placeholder="Min score"
+            className="rounded-xl border border-outline-variant/15 bg-surface-container-lowest px-4 py-3 text-sm outline-none"
+          />
+          <input
+            type="number"
+            step="0.1"
+            min="0"
+            max="10"
+            name="scoreMax"
+            defaultValue={filters.scoreMax ?? ""}
+            placeholder="Max score"
+            className="rounded-xl border border-outline-variant/15 bg-surface-container-lowest px-4 py-3 text-sm outline-none"
+          />
+        </div>
+        <div className="flex gap-3 mt-4">
+          <button
+            type="submit"
+            className="rounded-xl bg-secondary px-4 py-3 text-sm font-semibold text-on-primary"
+          >
+            Apply filters
+          </button>
+          <Link
+            href="/admin/interviews"
+            className="rounded-xl border border-outline-variant/15 px-4 py-3 text-sm font-semibold text-on-surface"
+          >
+            Clear
+          </Link>
+        </div>
+      </form>
+
+      <div className="flex justify-start">
         <div className="bg-surface-bright/20 backdrop-blur-3xl rounded-xl p-8 border border-outline-variant/15 flex items-center shadow-lg shadow-black/5 dark:shadow-black/40">
           <div className="flex flex-wrap gap-10 sm:gap-14">
             <div className="space-y-1">
@@ -244,30 +184,78 @@ export default function AdminInterviewsDashboard() {
                 <RobotIcon size={12} weight="bold" /> Total Interviews
               </p>
               <p className="font-display text-5xl font-extrabold text-on-surface">
-                512
+                {interviews.length}
               </p>
             </div>
             <div className="space-y-1 border-l border-outline-variant/20 pl-10 sm:pl-14">
               <p className="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-bold flex items-center gap-2">
-                <BrainIcon size={12} weight="bold" /> Global AI Score
+                <BrainIcon size={12} weight="bold" /> Average Score
               </p>
               <p className="font-display text-5xl font-extrabold text-primary">
-                84
-                <span className="text-xl text-on-surface-variant ml-1 font-medium">/100</span>
+                {averageScore}
               </p>
             </div>
             <div className="space-y-1 border-l border-outline-variant/20 pl-10 sm:pl-14">
               <p className="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-bold flex items-center gap-2">
-                <ClockIcon size={12} weight="bold" /> Avg Session
+                <FileTextIcon size={12} weight="bold" /> Completed
               </p>
               <p className="font-display text-5xl font-extrabold text-on-surface">
-                24<span className="text-2xl font-light text-on-surface-variant">m</span>
+                {completed.length}
               </p>
             </div>
           </div>
         </div>
       </div>
 
+      <div className="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/15 shadow-xl shadow-black/5 dark:shadow-black/40">
+        {error ? (
+          <div className="p-8 text-red-300 text-sm">{error}</div>
+        ) : interviews.length === 0 ? (
+          <div className="p-8 text-sm text-on-surface-variant">
+            No interview sessions matched the current filters.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-surface-container-high/50">
+                  <th className="px-8 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Candidate</th>
+                  <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Target Role</th>
+                  <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Status</th>
+                  <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant text-center">Score</th>
+                  <th className="px-6 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Answers</th>
+                  <th className="px-8 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Recommendation</th>
+                  <th className="px-8 py-6 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">Open</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-outline-variant/10">
+                {interviews.map((item) => (
+                  <tr key={item.id} className="hover:bg-white/3 transition-colors group">
+                    <td className="px-8 py-6">
+                      <div className="flex flex-col">
+                        <span className="font-bold text-on-surface text-base">{item.candidate_name}</span>
+                        <span className="text-[10px] text-on-surface-variant mt-0.5 font-medium tracking-wide">{item.candidate_email}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-6 text-sm font-medium text-on-surface">{item.role_name}</td>
+                    <td className="px-6 py-6 text-sm text-on-surface-variant">{statusLabel(item.status)}</td>
+                    <td className="px-6 py-6 text-center">
+                      <span className="font-display text-2xl font-bold text-primary">{item.score ?? "-"}</span>
+                    </td>
+                    <td className="px-6 py-6 text-sm text-on-surface-variant">{item.answers_count}</td>
+                    <td className="px-8 py-6 text-sm text-on-surface-variant">{recommendationLabel(item.recommendation)}</td>
+                    <td className="px-8 py-6 text-sm text-on-surface-variant">
+                      <Link href={`/admin/interviews/${item.id}`} className="font-semibold text-tertiary hover:text-primary transition-colors">
+                        View details
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

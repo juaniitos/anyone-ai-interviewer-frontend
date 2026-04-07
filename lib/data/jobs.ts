@@ -1,5 +1,7 @@
+import { fetchPublicJob, fetchPublicJobs } from "@/lib/api";
+
 export type Job = {
-  id: string; // string or number, depending on backend, let's use string
+  id: string;
   title: string;
   department: string;
   description: string;
@@ -21,100 +23,57 @@ export type Job = {
   };
 };
 
-export const JOBS: Job[] = [
-  {
-    id: "1",
-    title: "Senior Neural Architect",
-    department: "Design & Engineering",
-    description:
-      "Leading the development of large-scale generative models for architectural visualization. Requires 7+ years of deep learning experience.",
-    location: "Berlin / Remote",
-    type: "Full-time Contract",
-    salary: "$140k - $190k USD",
-    postedTime: "2h ago",
-    aiInsight: "High Match",
-    btnVariant: "tertiary",
+function mapJob(job: Awaited<ReturnType<typeof fetchPublicJob>>): Job {
+  return {
+    id: job.id,
+    title: job.title,
+    department: job.department || "General",
+    description: job.description || "AI-powered opportunity",
+    location: job.location,
+    type: job.employment_type,
+    salary: job.salary_range,
+    postedTime: job.posted_time,
+    aiInsight: job.ai_insight || undefined,
+    btnVariant: job.ai_insight ? "tertiary" : "primary",
     details: {
-      missionHighlight:
-        "As a Senior Neural Architect at ATELIER, you will bridge the gap between high-fidelity visual systems and generative AI logic. Your mission is to curate intelligence-driven interfaces that feel invisible yet indispensable.",
-      responsibilities: [
-        "Lead the architectural design of neural-response patterns for premium recruitment dashboards.",
-        "Collaborate with data curators to define semantic relationship models for talent dossiers.",
-        "Optimize the performance of LLM-integrated components within the 'Glass & Gradient' design system.",
-      ],
-      technicalCore:
-        "Expertise in Python, PyTorch, and Next.js. Deep understanding of vector databases and latent space mapping.",
-      designLiteracy:
-        "Strong appreciation for minimalist UI, editorial layouts, and the 'no-line' rule of hierarchy.",
-      benefits: [
-        { category: "Wellness", value: "Fully Remote Work" },
-        { category: "Equity", value: "Stock Option Package" },
-        { category: "Growth", value: "Annual Education Fund" },
-      ],
+      missionHighlight: job.mission_highlight,
+      responsibilities: job.responsibilities,
+      technicalCore: job.technical_core,
+      designLiteracy: job.design_literacy,
+      benefits: job.benefits,
     },
-  },
-  {
-    id: "2",
-    title: "Lead Product Strategist",
-    department: "Product",
-    description:
-      "Shape the future of intelligent workspace tools. You will bridge the gap between human intuition and machine capability.",
-    location: "New York, NY",
-    type: "Full-time",
-    salary: "$140k - $190k",
-    postedTime: "1d ago",
-    btnVariant: "primary",
-    details: {
-      missionHighlight:
-        "Lead product vision through the lens of human-centered AI, making highly technical abstractions feel seamlessly magical to everyday users.",
+  };
+}
+
+export async function getJobs(): Promise<Job[]> {
+  const jobs = await fetchPublicJobs();
+  return jobs.map((job) =>
+    mapJob({
+      ...job,
+      question_count: 0,
+      mission_highlight:
+        job.description ||
+        `Join ${job.department || "our team"} and help shape the future of AI interviewing.`,
       responsibilities: [
-        "Architect end-to-end user journeys for the AI Interviewer platform.",
-        "Synchronize go-to-market strategies with engineering velocity.",
-        "Define metrics that marry engagement with ethical AI standards.",
+        `Own outcomes as a ${job.title}.`,
+        "Collaborate across design, product, and engineering.",
+        "Communicate clearly with stakeholders and peers.",
       ],
-      technicalCore:
-        "Strong background in SaaS product management. Familiarity with LLM evaluation frameworks.",
-      designLiteracy:
-        "Ability to work closely with visual designers to execute glassmorphic components flawlessly.",
+      technical_core: (job.skills_required || []).join(", ") || "Communication and execution",
+      design_literacy:
+        "Thoughtful communication, structure, and candidate empathy are strongly valued.",
       benefits: [
-        { category: "Healthcare", value: "100% Premium Covered" },
-        { category: "Flexibility", value: "Async-First Environment" },
+        { category: "Flexibility", value: "Remote-friendly collaboration" },
+        { category: "Impact", value: "Direct work on AI-native workflows" },
       ],
-    },
-  },
-  {
-    id: "3",
-    title: "Principal Data Curator",
-    department: "Data & Ethics",
-    description:
-      "Define the data ethics and sourcing strategy for our core intelligence platform. High emphasis on privacy-first architecture.",
-    location: "Remote",
-    type: "Contract",
-    salary: "$220k+",
-    postedTime: "3d ago",
-    aiInsight: "Top 1% Match",
-    btnVariant: "tertiary",
-    details: {
-      missionHighlight:
-        "Ensure the structural integrity, diversity, and privacy of the datasets powering the ATELIER engine.",
-      responsibilities: [
-        "Audit training data for unconscious bias in voice-AI screening.",
-        "Develop compliance frameworks for global data regulations.",
-        "Build secure data ingestion pipelines.",
-      ],
-      technicalCore:
-        "SQL, Deep technical knowledge in data masking, GDPR compliance, and NLP datasets.",
-      designLiteracy:
-        "Understand how AI output aesthetics affect human perception of intelligence.",
-      benefits: [
-        { category: "Wellness", value: "Fully Remote Work" },
-        { category: "Growth", value: "Conference Sponsorship" },
-      ],
-    },
-  },
-];
+    }),
+  );
+}
 
 export async function getJobById(id: string): Promise<Job | undefined> {
-  // Simulating a backend call that might be async later
-  return JOBS.find((job) => job.id === id);
+  try {
+    return mapJob(await fetchPublicJob(id));
+  } catch {
+    return undefined;
+  }
 }

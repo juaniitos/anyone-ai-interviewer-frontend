@@ -1,4 +1,4 @@
-import { MicrophoneStageIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr";
 
 export function VoiceVisualizer() {
   return (
